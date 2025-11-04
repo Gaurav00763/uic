@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>UIC Papers — Browse Papers </title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="stylesheet" href="css/browse_local.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand">
+      <div class="logo">UIC</div>
+      <div>
+        <h1>UIC Papers — Browse Papers</h1>
+        <p class="small-muted">Find MST & Semester papers by subject, semester, exam type or year.</p>
+      </div>
+    </div>
+    <a class="back" href="index.html">← Back</a>
+  </header>
+
+  <main class="container">
+    <div class="hero-search">
+      <div class="search">
+        <svg width="18" height="18" viewBox="0 0 24 24"><path d="M21 21l-4.35-4.35" stroke="#0f172a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"></path><circle cx="11" cy="11" r="6" stroke="#0f172a" stroke-width="2" fill="none"></circle></svg>
+        <input id="searchInput" placeholder="Search by subject, title, year, exam type..." />
+      </div>
+      <div class="actions">
+        <button class="btn" id="showBookmarks">Bookmarks</button>
+      </div>
+    </div>
+
+    <div class="filters">
+      <label>Semester:
+        <select id="semesterSelect">
+          <option value="">All</option>
+          <option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option>
+        </select>
+      </label>
+
+      <label>Exam Type:
+        <select id="examSelect">
+          <option value="">All</option>
+          <option>MST-1</option><option>MST-2</option><option>Main</option>
+        </select>
+      </label>
+
+      <label>Year:
+        <input id="yearFilter" type="number" placeholder="e.g. 2024">
+      </label>
+
+      <button id="applyBtn" class="btn">Apply Filters</button>
+      <span id="count" class="badge"></span>
+    </div>
+
+    <section>
+      <div id="papersList" class="papers-list"></div>
+    </section>
+  </main>
+
+  <!-- PDF modal viewer (uses embed for offline) -->
+  <div id="pdfModal" class="pdf-modal" aria-hidden="true">
+    <div class="pdf-modal-inner">
+      <div class="pdf-toolbar">
+        <button id="modalClose" class="btn">Close</button>
+        <div class="pdf-controls">
+          <a id="modalDownload" class="btn" download>Download</a>
+          <a id="openFull" class="btn" target="_blank">Open in new tab</a>
+        </div>
+      </div>
+      <div id="pdfContainer" class="pdf-container">
+        <div id="pdfCanvas" class="pdf-canvas"><p id="noFile">No file selected.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* 6 static papers (ids 1001..1006) - update file_url if actual filenames differ */
+    const STATIC_PAPERS = [
+      {
+        "id": 1001,
+        "title": "Design and Analysis of Algorithms - MST-1",
+        "subject": "Design & Analysis of Algorithms",
+        "semester": "1",
+        "exam_type": "MST-1",
+        "year": 2024,
+        "file_url": "assets/pdfs/DAA.pdf",
+        "uploader": "Admin"
+      },
+      {
+        "id": 1002,
+        "title": "Advanced Database Management - MST-2",
+        "subject": "Advanced DBMS",
+        "semester": "1",
+        "exam_type": "MST-2",
+        "year": 2023,
+        "file_url": "assets/pdfs/ADBMS.pdf",
+        "uploader": "Admin"
+      },
+      {
+        "id": 1003,
+        "title": "Python Programming - Main",
+        "subject": "Python Programming",
+        "semester": "1",
+        "exam_type": "Main",
+        "year": 2024,
+        "file_url": "assets/pdfs/Python.pdf",
+        "uploader": "Admin"
+      },
+      {
+        "id": 1004,
+        "title": "Python Programming - MST-2",
+        "subject": "Python Programming",
+        "semester": "1",
+        "exam_type": "MST-2",
+        "year": 2024,
+        "file_url": "assets/pdfs/python mst-2.pdf",
+        "uploader": "Admin"
+      },
+      {
+        "id": 1005,
+        "title": "Deep Learning - MST-1",
+        "subject": "Deep Learning",
+        "semester": "1",
+        "exam_type": "MST-1",
+        "year": 2023,
+        "file_url": "assets/pdfs/deep learning.pdf",
+        "uploader": "Admin"
+      },
+      {
+        "id": 1006,
+        "title": "Machine Learning - Main",
+        "subject": "Machine Learning",
+        "semester": "1",
+        "exam_type": "Main",
+        "year": 2022,
+        "file_url": "assets/pdfs/Machine learning.pdf",
+        "uploader": "Admin"
+      }
+    ];
+  </script>
+
+  <script src="js/browse_local.js"></script>
+</body>
+</html>

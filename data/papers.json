@@ -1,0 +1,62 @@
+[
+  {
+    "id": 1001,
+    "title": "Design and Analysis of Algorithms - MST-1",
+    "subject": "Design & Analysis of Algorithms",
+    "semester": "1",
+    "exam_type": "MST-1",
+    "year": 2024,
+    "file_url": "assets/pdfs/DAA.pdf",
+    "uploader": "Admin"
+  },
+  {
+    "id": 1002,
+    "title": "Advanced Database Management - MST-2",
+    "subject": "Advanced DBMS",
+    "semester": "1",
+    "exam_type": "MST-2",
+    "year": 2023,
+    "file_url": "assets/pdfs/ADBMS MST-2.pdf",
+    "uploader": "Admin"
+  },
+  {
+    "id": 1003,
+    "title": "Advanced Database Management - (Other)",
+    "subject": "Advanced DBMS",
+    "semester": "1",
+    "exam_type": "MST-2",
+    "year": 2024,
+    "file_url": "assets/pdfs/ADBMS.pdf",
+    "uploader": "Admin"
+  },
+  {
+    "id": 1004,
+    "title": "Python Programming - Main",
+    "subject": "Python Programming",
+    "semester": "1",
+    "exam_type": "Main",
+    "year": 2024,
+    "file_url": "assets/pdfs/python.pdf",
+    "uploader": "Admin"
+  },
+  {
+    "id": 1005,
+    "title": "Python Programming - MST-2",
+    "subject": "Python Programming",
+    "semester": "1",
+    "exam_type": "MST-2",
+    "year": 2024,
+    "file_url": "assets/pdfs/deep learning.pdf",
+    "uploader": "Admin"
+  },
+  {
+    "id": 1006,
+    "title": "Machine Learning - Main",
+    "subject": "Machine Learning",
+    "semester": "1",
+    "exam_type": "Main",
+    "year": 2022,
+    "file_url": "assets/pdfs/Machine learning.pdf",
+    "uploader": "Admin"
+  }
+]

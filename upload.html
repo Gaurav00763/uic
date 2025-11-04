@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Upload Paper— UIC</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <!-- Keep linking your main browse stylesheet if you want; the local CSS below will override where needed -->
+  <link rel="stylesheet" href="css/browse.css">
+  <style>
+    :root{
+      --accent-a: #6366f1;
+      --accent-b: #06b6d4;
+      --text: #0f172a;
+      --muted: #64748b;
+      --bg: #f8fafc;
+      --card-bg: #ffffff;
+      --shadow-1: 0 8px 24px rgba(12,22,60,0.06);
+      --shadow-2: 0 18px 48px rgba(12,22,60,0.08);
+      --radius: 14px;
+      --glass: rgba(255,255,255,0.85);
+      --btn-radius: 10px;
+    }
+
+    /* Reset & base */
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: "Segoe UI", Roboto, system-ui, -apple-system, Arial;
+      color:var(--text);
+      background: linear-gradient(180deg,#f6f9ff 0%, #ffffff 100%);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+    }
+
+    /* Header */
+    .site-header{
+      background: linear-gradient(90deg,var(--accent-a),var(--accent-b));
+      color:#fff;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding:28px 36px;
+      border-radius:0 0 18px 18px;
+      box-shadow: var(--shadow-1);
+      position:relative;
+    }
+    .brand{display:flex;align-items:center;gap:14px}
+    .logo{width:56px;height:56px;border-radius:12px;background:rgba(255,255,255,0.12);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px}
+    .brand h1{margin:0;font-size:20px}
+    .small-muted{color:rgba(255,255,255,0.92);margin:0;font-size:13px}
+    .back{color:white;text-decoration:none;padding:8px 14px;border-radius:10px;background:rgba(255,255,255,0.06);font-weight:600}
+
+    /* Main container: pull content under header */
+    .container{
+      max-width:1180px;
+      margin: -10px auto 60px; /* slight overlap to create nice hero-card look */
+      padding: 18px;
+    }
+
+    /* Card wrapper */
+    .upload-page-wrapper{
+      background: linear-gradient(180deg,#ffffff,#fbfdff);
+      border-radius:18px;
+      padding:28px;
+      box-shadow:var(--shadow-1);
+      overflow:visible;
+    }
+
+    /* Grid layout: left form, right preview/recent */
+    .upload-grid{
+      display:grid;
+      grid-template-columns: 1fr 360px;
+      gap:28px;
+      align-items:start;
+    }
+
+    /* Form rows */
+    .form-row{
+      display:flex;
+      gap:14px;
+      align-items:center;
+      margin-bottom:14px;
+      width:100%;
+    }
+    .form-row label{
+      flex:1;
+      display:flex;
+      flex-direction:column;
+      gap:8px;
+      font-weight:600;
+      color:var(--text);
+      font-size:14px;
+    }
+    .form-row input[type="text"], .form-row input[type="number"], .form-row select{
+      padding:12px 14px;
+      border-radius:10px;
+      border:1px solid #e6eef5;
+      background:var(--card-bg);
+      outline:none;
+      font-size:14px;
+      width:100%;
+      transition: box-shadow .15s ease, border-color .15s ease, transform .08s ease;
+    }
+    .form-row input:focus, .form-row select:focus{
+      border-color: var(--accent-b);
+      box-shadow: 0 6px 18px rgba(6,182,212,0.12);
+      transform: translateY(-1px);
+    }
+    .form-row.full { flex-direction:column; align-items:stretch; }
+
+    /* Drop zone */
+    .drop-area{
+      border:2px dashed rgba(6,20,50,0.08);
+      border-radius:12px;
+      padding:26px;
+      text-align:center;
+      background: linear-gradient(180deg,#fbfdff,#fff);
+      transition: all .14s ease;
+      cursor:pointer;
+      min-height:120px;
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      align-items:center;
+      gap:8px;
+    }
+    .drop-area strong{font-size:15px}
+    .drop-area .small-muted{font-size:13px}
+    .drop-area.dragover{
+      background:#e9f9ff;
+      border-color:var(--accent-b);
+      box-shadow:0 10px 36px rgba(6,182,212,0.08);
+      transform:translateY(-4px);
+    }
+
+    /* Buttons */
+    .upload-actions{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:18px}
+    .btn{
+      padding:10px 18px;border-radius:var(--btn-radius);border:0;font-weight:700;cursor:pointer;
+      box-shadow: 0 8px 20px rgba(12,22,60,0.06);
+    }
+    .btn.success{background:linear-gradient(90deg,var(--accent-a),var(--accent-b));color:white;}
+    .btn.link{background:transparent;color:var(--accent-a);text-decoration:underline;padding:10px 12px;border-radius:8px}
+    .small-btn{
+      padding:8px 12px;border-radius:10px;border:1px solid #eef3fb;background:#fff;font-weight:700;
+      cursor:pointer;
+    }
+    .small-btn:hover{background:#f7fbff}
+    .danger{background:#fff0f2;border:1px solid #ffd0d9;color:#9b1c26}
+    .note{margin-top:14px;color:var(--muted);font-size:14px}
+
+    /* Preview card */
+    aside{position:relative}
+    #previewCard{
+      background:var(--card-bg);
+      border-radius:12px;
+      padding:18px;
+      box-shadow:var(--shadow-1);
+      min-height:120px;
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+      justify-content:flex-start;
+      color:var(--text);                 /* ensure text is visible */
+    }
+    #previewCard .preview-title{font-weight:700;color:var(--text);margin-bottom:6px}
+    #previewNo{ font-weight:700; color:var(--text); font-size:15px; }
+    #previewDetails{ color:var(--muted); font-size:13px; }
+    #previewCard .small-btn{ font-weight:700; }
+
+    /* Recent uploads */
+    .recent-list{display:flex;flex-direction:column;gap:14px;margin-top:14px}
+    .recent-item{
+      background:var(--card-bg);
+      border-radius:12px;
+      padding:14px;
+      box-shadow:var(--shadow-1);
+      display:flex;
+      gap:10px;
+      align-items:flex-start;
+      justify-content:space-between;
+    }
+    .recent-meta{color:var(--muted);font-size:13px;line-height:1.2}
+    .recent-controls{display:flex;gap:8px;align-items:center}
+    .recent-controls .small-btn{padding:8px 12px;border-radius:10px;font-weight:700}
+    .recent-controls a.small-btn{display:inline-flex;align-items:center;justify-content:center}
+    .small-btn.view{background:#fff;border:1px solid rgba(15,23,42,0.06)}
+    .small-btn.download{background:linear-gradient(180deg,#fff,#fbfdff);border:1px solid rgba(6,182,212,0.18);color:var(--accent-a)}
+    .small-btn.remove{background:#fff0f2;border:1px solid #ffd0d9;color:#9b1c26}
+
+    /* make recent list scrollable if long */
+    .recent-list-scroll{
+      max-height:48vh;
+      overflow:auto;
+      padding-right:8px;
+    }
+
+    /* tiny helpers */
+    .file-meta{font-size:13px;color:var(--muted);margin-top:6px}
+    .paper-title { word-break:break-word; max-width:100% }
+
+    /* focus accessibility */
+    a:focus, button:focus, input:focus, select:focus {
+      outline: 3px solid rgba(6,182,212,0.12);
+      outline-offset: 2px;
+    }
+
+    /* Responsive */
+    @media (max-width: 1100px){
+      .upload-grid{grid-template-columns: 1fr 300px; gap:20px}
+      .container{padding:0 18px}
+    }
+    @media (max-width: 850px){
+      .upload-grid{grid-template-columns: 1fr;}
+      aside{order:2}
+      .upload-page-wrapper{padding:20px;margin:18px}
+      .brand h1{font-size:18px}
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand">
+      <div class="logo">UIC</div>
+      <div>
+        <h1>Upload Paper</h1>
+        <p class="small-muted">This demo stores files in your browser session (localStorage & data URLs). For production use a server or Firebase.</p>
+      </div>
+    </div>
+    <a class="back" href="index.html">← Back</a>
+  </header>
+
+  <main class="container">
+    <div class="upload-page-wrapper">
+      <div class="upload-grid">
+        <!-- left: form -->
+        <div>
+          <form id="uploadForm" class="upload-form" autocomplete="off">
+            <div class="form-row full">
+              <label>Title:
+                <input id="title" type="text" placeholder="e.g. Design and Analysis of Algorithms - MST-1 2024" required>
+              </label>
+            </div>
+
+            <div class="form-row">
+              <label>Subject:
+                <input id="subject" type="text" placeholder="e.g. Design & Analysis of Algorithms" required>
+              </label>
+              <label style="max-width:160px">Semester:
+                <input id="semester" type="text" placeholder="e.g. 1">
+              </label>
+            </div>
+
+            <div class="form-row">
+              <label style="min-width:160px">Exam Type:
+                <select id="exam_type">
+                  <option>MST-1</option><option>MST-2</option><option>Main</option>
+                </select>
+              </label>
+
+              <label>Year:
+                <input id="year" type="number" placeholder="e.g. 2024">
+              </label>
+            </div>
+
+            <div class="form-row">
+              <div id="dropArea" class="drop-area" tabindex="0">
+                <strong>Drag & drop PDF here</strong>
+                <div class="small-muted">or click to choose a file</div>
+                <input id="fileInput" type="file" accept="application/pdf" style="display:none" />
+                <div id="fileInfo" class="file-meta"></div>
+              </div>
+            </div>
+
+            <div class="upload-actions">
+              <button id="addBtn" class="btn success" type="submit">Add (local)</button>
+              <a href="browse_local.html" class="btn link" id="viewBtn">View Papers</a>
+              <button id="clearBtn" type="button" class="small-btn danger">Clear All Local Uploads</button>
+            </div>
+            <div id="msg" class="note"></div>
+          </form>
+
+          <p class="note">Tips: Use descriptive titles (subject + exam). Files uploaded here remain in your browser until you clear them or clear site data. Use "View Papers" to see uploaded files.</p>
+        </div>
+
+        <!-- right: preview / recent uploads -->
+        <aside>
+          <div style="font-weight:700;margin-bottom:10px">Selected file preview</div>
+
+          <!-- preview card -->
+          <div id="previewCard" class="recent-item" style="min-height:120px;align-items:flex-start;flex-direction:column;justify-content:flex-start">
+            <div id="previewNo" class="">No file selected yet.</div>
+            <div id="previewDetails" style="margin-top:4px"></div>
+
+            <div style="margin-top:12px;display:flex;gap:8px">
+              <button id="previewOpen" class="small-btn" style="display:none">Open in new tab</button>
+              <a id="previewDownload" class="small-btn" style="display:none" download>Download</a>
+            </div>
+          </div>
+
+          <div style="font-weight:700;margin-top:18px;margin-bottom:8px">Recent uploads</div>
+          <div id="recentList" class="recent-list recent-list-scroll">
+            <!-- items populated by JS -->
+          </div>
+        </aside>
+
+      </div> <!-- upload-grid -->
+    </div>
+  </main>
+
+  <script src="js/upload_local.js"></script>
+</body>
+</html>
